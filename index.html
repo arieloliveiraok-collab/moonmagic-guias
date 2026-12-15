@@ -41,22 +41,24 @@ body{color:var(--cream);font:15px/1.5 Montserrat,system-ui,sans-serif;-webkit-fo
   box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -24px rgba(0,0,0,.9);transition:border-color .3s,transform .3s}
 .card.rev{grid-template-columns:44% 1fr}
 .card.rev .ph{order:-1}
-.card:hover,.card:focus-visible{border-color:rgba(217,189,136,.6);outline:none}
-.card:active{transform:scale(.99)}
+.cta{text-decoration:none;transition:background .25s,color .25s,transform .2s}
+.cta:hover,.cta:focus-visible{background:rgba(217,189,136,.15);outline:none}
+.cta:active{transform:scale(.96)}
+.card.main .cta:hover{background:#fff}
 .tx{padding:22px 18px 20px 20px;display:flex;flex-direction:column;justify-content:center}
 .card.rev .tx{padding:22px 20px 20px 18px}
 .tag{font-size:9.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
 .t{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:400;line-height:1.18}
 .d{font-size:12.5px;font-weight:300;color:var(--cream2);opacity:.85;margin-top:8px;line-height:1.5}
-.cta{align-self:flex-start;margin-top:16px;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid rgba(217,189,136,.55);color:var(--gold2);display:inline-flex;align-items:center;gap:8px}
+.cta{align-self:flex-start;margin-top:16px;padding:11px 18px!important;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid rgba(217,189,136,.55);color:var(--gold2);display:inline-flex;align-items:center;gap:8px}
 .cta svg{width:12px;height:12px}
 .card.main .cta{background:var(--cream);color:var(--esp);border-color:var(--cream)}
 .ph{position:relative;margin:8px;border-radius:12px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .ph img{transform:scale(1.04)}
+
 .ph.cover{background:#2a2420;display:grid;place-items:center}
 .ph.cover img{position:static;width:74%;height:auto;border-radius:4px;box-shadow:0 12px 26px -8px rgba(0,0,0,.9),0 0 0 1px rgba(217,189,136,.3)}
-.card:hover .ph.cover img{transform:translateY(-3px)}
+
 .pdf{display:block;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,236,225,.55);text-decoration:none;margin:-6px 0 2px}
 .pdf:hover{color:var(--gold2)}
 
@@ -92,57 +94,57 @@ footer{background:#171310;padding:26px 20px calc(26px + env(safe-area-inset-bott
   </header>
 
   <main class="cards" id="links">
-    <a class="card main rv" href="https://wa.me/message/MMCGOUU6FRESC1">
+    <div class="card main rv">
       <div class="tx">
         <span class="tag">Turnos</span>
         <span class="t">Reservá tu turno</span>
         <span class="d">Escribinos por WhatsApp y te asesoramos según tu pelo.</span>
-        <span class="cta">Escribir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+        <a class="cta" href="https://wa.me/message/MMCGOUU6FRESC1">Escribir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
       <div class="ph"><img src="/img/turnos.jpg" alt="Clienta con capa de Moon Magic después del alisado" loading="lazy" width="600" height="1065"></div>
-    </a>
+    </div>
 
-    <a class="card rev rv" href="/verano/">
+    <div class="card rev rv">
       <div class="ph cover"><img src="/img/tapa-verano.jpg" alt="Tapa de la guía Tu pelo en verano" loading="lazy" width="240" height="373"></div>
       <div class="tx">
         <span class="tag">Guía gratis</span>
         <span class="t">Tu pelo en verano</span>
         <span class="d">Sol, pileta, mar y calor: qué hacer en casa para que tu alisado llegue entero a marzo.</span>
-        <span class="cta">Abrir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+        <a class="cta" href="/verano/">Abrir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
-    </a>
+    </div>
     <a class="pdf rv" href="/verano/tu-pelo-en-verano.pdf" download>Descargar la guía en PDF</a>
 
-    <a class="card rv" href="/casa/">
+    <div class="card rv">
       <div class="tx">
         <span class="tag">Guía gratis</span>
         <span class="t">Tu pelo en casa</span>
         <span class="d">Cómo lavarlo, cuidar tu alisado y elegir entre nutrición e hidratación.</span>
-        <span class="cta">Abrir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+        <a class="cta" href="/casa/">Abrir <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
       <div class="ph cover"><img src="/img/tapa-casa.jpg" alt="Tapa de la guía Tu pelo en casa" loading="lazy" width="240" height="373"></div>
-    </a>
+    </div>
     <a class="pdf rv" href="/casa/tu-pelo-en-casa.pdf" download>Descargar la guía en PDF</a>
 
-    <a class="card rev rv" href="https://www.instagram.com/moonmagic.hair/">
+    <div class="card rev rv">
       <div class="ph"><img src="/img/resultados.jpg" alt="Resultado de alisado en pelo rubio" loading="lazy" width="600" height="1066"></div>
       <div class="tx">
         <span class="tag">Resultados</span>
         <span class="t">Trabajos reales</span>
         <span class="d">Antes y después de nuestras clientas, en Instagram.</span>
-        <span class="cta">Ver <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+        <a class="cta" href="https://www.instagram.com/moonmagic.hair/">Ver <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
-    </a>
+    </div>
 
-    <a class="card rv" href="https://share.google/4zuSnM2JH73sCrpFV">
+    <div class="card rv">
       <div class="tx">
         <span class="tag">El salón</span>
         <span class="t">Cómo llegar</span>
         <span class="d">Estamos en Tolosa, La Plata.</span>
-        <span class="cta">Ver mapa <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span>
+        <a class="cta" href="https://share.google/4zuSnM2JH73sCrpFV">Ver mapa <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
       <div class="ph"><img src="/img/salon-card.jpg" alt="El salón Moon Magic en Tolosa" loading="lazy" width="600" height="800"></div>
-    </a>
+    </div>
   </main>
 
   <section class="end rv">
