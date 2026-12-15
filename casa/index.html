@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu pelo en casa</title>
+<meta name="claude:search" content="Libro digital de ocho páginas con cuidados del pelo en casa de un salón de alisados: lavado, cuidado del alisado, nutrición e hidratación y rutina. Se lee pasando las hojas con un efecto de página que se curva. Diseño crema, marrón espresso y dorado con arcos e íconos de línea. También se puede llamar ebook, guía o lead magnet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria, cálida, de salón; frases cortas, cero slogans.
+   IDEA: un librito impreso de cuidados que la clienta hojea en el celular, con hojas que giran.
+   PICTURE: arcos espresso con escenas e íconos dorados; dos videos dentro de arcos.
+   COLOUR and TYPE: crema #f3ece1, espresso #2e2824, dorado #b8955a; Playfair Display + Montserrat.
+   LAYOUT: un libro centrado; en pantallas anchas se abre a doble página; controles debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#e6ddd0,#171412);--ink:light-dark(#2e2824,#efe7da);
+--cream:#f3ece1;--cream2:#e9dfcf;--esp:#2e2824;--esp2:#3a332e;--gold:#b8955a;--soft:#4a433d;--line:#d8c9b0;--s:1;--fh:"Playfair Display",Georgia,serif;--fb:Montserrat,system-ui,sans-serif;--hw:500;--h3w:500;--fha:0.4;--fba:0.46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);font-size-adjust:var(--fba);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 16px 12px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.pg{position:absolute;inset:0;padding:30px 28px 26px;display:flex;flex-direction:column}
+.dark{background:var(--esp);color:var(--cream)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:10.5px;font-weight:500;letter-spacing:.12em;color:var(--gold);padding-top:10px}
+.kick{font-size:12px;font-weight:500;color:var(--gold);letter-spacing:.04em}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw);font-size-adjust:var(--fha);line-height:1.05;text-wrap:balance}
+h2{font-size:32px;margin-top:4px}
+h3{font-size:18px;font-weight:var(--h3w)}
+p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
+.dark p,.dark li{color:#efe7db}
+.pg:not(.dark) .kick,.pg:not(.dark) .foot{color:#8f6e3c}
+.no li{color:#efe7db!important}
+.rule{width:44px;height:1.5px;background:var(--gold);margin:12px 0 12px}
+.ic{width:100%;height:100%;color:var(--gold)}
+.arch{border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--esp);position:relative;flex:none}
+.arch video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.3);transform-origin:50% 30%}
+.arch[data-v]{cursor:pointer}.play{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;background:var(--esp);color:var(--cream);font-size:10.5px;font-weight:500;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,16,14,.86);display:none;align-items:center;justify-content:center;padding:20px}.modal.on{display:flex}.modal video{max-height:88vh;max-width:100%;aspect-ratio:9/16;border-radius:6px;background:#f3ece1}.modal button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#f3ece1;color:#2e2824;font-size:22px;cursor:pointer}
+/* portada */
+.cover{background:var(--esp);color:var(--cream);align-items:center;text-align:center;padding-top:28px}
+.cover .arch{width:156px;height:240px;background:var(--cream);border:1px solid rgba(184,149,90,.6);outline:1px solid rgba(184,149,90,.35);outline-offset:6px}
+.cover h1{font-size:44px;margin-top:18px;color:var(--cream)}
+.cover p{font-size:13.5px;max-width:260px;margin-top:8px;color:#efe7db}
+.cover .logo{width:112px;margin-top:auto;margin-bottom:0;padding-top:10px}
+/* daños */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.dmg{background:var(--cream2);padding:11px 11px 11px;border-radius:14px}
+.dmg .arch{width:44px;height:54px;display:flex;align-items:flex-end;justify-content:center;padding:0 8px 8px;margin-bottom:7px}
+.dmg h3{margin-bottom:4px}
+.dmg p{font-size:12.5px}
+/* lavado */
+.top{display:flex;gap:16px;align-items:flex-end;margin-top:2px}
+.top .arch{width:108px;height:160px}
+.top p{margin-bottom:6px}
+.watch{font-size:12px;color:var(--gold);font-weight:500}
+.pg:not(.dark) .watch{color:#8f6e3c}
+.steps{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;column-gap:10px;font-size:12.5px;line-height:1.35}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;font-family:var(--fh);font-size-adjust:var(--fha);font-weight:var(--h3w);font-size:24px;line-height:1;color:var(--gold);font-variant-numeric:lining-nums}
+.steps b{font-weight:500;color:var(--esp);font-size:13.5px}
+/* pileta */
+.rows{margin-top:12px;display:flex;flex-direction:column;gap:0}
+.row{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:8px 0;border-top:1px solid rgba(217,207,192,.22)}
+.row .ic{width:30px;height:30px}
+.row h3{color:var(--cream);font-size:19px;margin-bottom:2px}
+.row p{font-size:12.5px}
+/* alisado */
+.split{margin:0;display:flex;flex-direction:column;flex:1;gap:10px}
+.split>div{padding:9px 14px;border-radius:14px}.split .chk li{font-size:12.4px;margin-bottom:2px}.split h3{font-size:20px!important;margin-bottom:3px!important}.split{gap:8px}
+.si{background:var(--cream2)} .no{background:var(--esp);color:var(--cream);flex:1} 
+.split h3{font-size:24px;color:var(--gold);margin-bottom:6px}
+.chk{list-style:none}
+.chk li{position:relative;padding-left:20px;margin-bottom:3px;font-size:12.8px}
+.chk li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.no .chk li::before{width:9px;height:1.5px;top:9px;transform:none}
+/* rutina */
+.rut{list-style:none;margin-top:6px}
+.rut li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.rut li:first-child{border-top:1px solid var(--line)}
+.rut .ic{width:28px;height:28px}
+.rut h3{font-size:17px;color:var(--esp);margin-bottom:1px}
+.rut p{font-size:12.3px}
+/* cierre */
+.end .chk li{color:#efe7db}
+.card{margin-top:auto;background:var(--cream);color:var(--esp);padding:14px;display:flex;gap:14px;align-items:center;border-radius:16px}
+.card .q{width:84px;height:84px;flex:none;color:var(--esp)}
+.card .q svg{width:100%;height:100%;display:block}
+.card .h{font-family:var(--fh);font-size-adjust:var(--fha);font-weight:var(--h3w);font-size:23px;line-height:1.1}
+.card p{font-size:12px;margin-top:2px;color:var(--soft)}
+.btn{display:inline-block;white-space:nowrap;margin-top:8px;font-size:12px;font-weight:500;color:var(--cream);background:var(--esp);padding:7px 12px;border-radius:999px;text-decoration:none}
+.end .logo{width:96px;margin:16px auto 0;display:block}
+/* controles */
+.ctl{display:flex;align-items:center;gap:18px;margin-top:14px;font-size:14px;color:var(--ink)}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;opacity:.65;margin-top:6px;transition:opacity .6s}
+.hint.off{opacity:0}
+.ctl,.hint{display:none!important}
+
+
+.stage{position:relative;flex:none;touch-action:none}
+.book{position:absolute;left:0;top:0;width:360px;height:560px;transform:scale(var(--k));transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.book.grab{cursor:grabbing}
+.book::before{content:"";position:absolute;inset:8px 6px -2px;box-shadow:0 22px 44px rgba(30,20,10,.3),0 3px 8px rgba(30,20,10,.15);border-radius:2px}
+.page{position:absolute;inset:0;background:var(--cream);color:var(--esp);overflow:hidden;display:none;color-scheme:light}
+.pg{color:var(--esp)}.pg.dark{color:var(--cream)}
+.flap{color:var(--esp)}
+.page.cur{display:block;z-index:3}.page.under{display:block;z-index:1}
+.page>.pg{width:360px;height:560px}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 5%,rgba(255,255,255,0) 94%,rgba(0,0,0,.05))}
+.cast{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0}
+.ushade{position:absolute;left:0;top:0;width:360px;height:560px;z-index:2;pointer-events:none;display:none}
+.flapw{position:absolute;left:0;top:0;width:360px;height:560px;z-index:5;pointer-events:none;display:none;filter:drop-shadow(-4px 3px 8px rgba(30,20,10,.28))}
+.flap{position:absolute;left:0;top:0;width:360px;height:560px;transform-origin:0 0;overflow:hidden;background:var(--cream)}
+.flap .ghost{position:absolute;inset:0;opacity:.13;filter:grayscale(.3)}
+.flap .ghost>.pg{width:360px;height:560px}
+.flap .paper{position:absolute;inset:0}
+.play{border:0;cursor:pointer;font-family:inherit}
+.lead{margin-bottom:10px}
+.hn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{background:var(--cream2);padding:10px 10px;border-radius:14px}
+.hcard .arch{width:36px;height:44px;display:flex;align-items:flex-end;justify-content:center;padding:0 6px 6px;margin-bottom:6px}
+.hcard h3{font-size:20px;margin-bottom:4px}
+.hcard p{font-size:12.6px}
+.hcard .qh{margin-bottom:2px}
+.lab{font-size:11px;font-weight:500;color:#8f6e3c;margin-top:4px;letter-spacing:.03em}
+.freq{margin-top:10px;background:var(--esp);color:var(--cream);font-size:13px;line-height:1.45;padding:12px 14px;border-radius:14px}
+.freq b{color:var(--gold);font-weight:500}
+.dsteps{margin-top:4px;gap:10px}
+.dsteps b{color:var(--cream)!important}
+.tip{margin-top:auto;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;border-top:1px solid rgba(217,207,192,.22);padding-top:12px}
+.tip .ic{width:34px;height:34px}
+.arch img.ph{width:100%;height:100%;object-fit:cover;display:block}
+.arch video.nz{transform:none}
+.cover .arch{background:var(--esp)}
+.ph5{position:absolute;right:28px;top:26px;width:84px;height:112px;border:1px solid rgba(184,149,90,.6)}
+.pg .ph5~h2{max-width:205px}
+.row7{display:flex;gap:16px;align-items:center}
+.row7 .arch{width:110px;height:158px}
+.row7.pill{align-items:flex-start}.row7.pill .arch{width:108px;height:240px;border-radius:999px;border:1px solid rgba(184,149,90,.6)}.row7.pill .chk{padding-top:14px}
+.card .q svg{border-radius:4px}
+.end .logo{display:none}
+.backc{align-items:center;justify-content:center;text-align:center;gap:12px}.backc .logo{width:150px;margin:6px 0 0}.backc p{font-size:13px}.backc .h{font-family:var(--fh);font-size-adjust:var(--fha);font-size:24px;color:var(--gold)}
+.backc .arch{width:200px;height:250px;border:1px solid rgba(184,149,90,.6);outline:1px solid rgba(184,149,90,.35);outline-offset:6px;margin-bottom:10px}
+.snd{width:auto!important;padding:0 14px;border-radius:999px!important;font-size:13px!important}
+
+
+/* ajustes de diagramación */
+.top{align-items:center}.top p{margin-bottom:6px}
+.row7.pill{align-items:center}.row7.pill .chk{padding-top:0}
+.end .row7{flex:1;align-items:center;margin:4px 0 14px}.end .row7:not(.pill) .arch{width:118px;height:200px}
+.end .card{margin-top:0}
+.steps{flex:1;justify-content:space-evenly;margin-bottom:4px}
+.foot .ig{letter-spacing:.04em;text-transform:none}
+.tip{margin-top:10px}.pg:not(.dark) .tip{border-top-color:var(--line)}
+.rut{flex:1;display:flex;flex-direction:column}.rut li{flex:1;align-items:center;padding:6px 0}
+.split{flex:1}.split>.si,.split>.no{flex:1;display:flex;flex-direction:column}.split .chk{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.hn{flex:1}.hcard{display:flex;flex-direction:column;justify-content:space-evenly}
+.hd{display:flex;gap:14px;align-items:center}.hd .ph5{position:static;flex:none}.hd h2{max-width:none}
+/* íconos en círculo */
+.dmg .arch,.hcard .arch,.bit .arch{border-radius:50%;align-items:center;justify-content:center;display:flex;padding:0}
+.dmg .arch{width:46px;height:46px}.dmg .arch .ic{width:26px;height:26px}
+.hcard .arch{width:42px;height:42px}.hcard .arch .ic{width:24px;height:24px}
+/* probador de tipografías */
+.fonts:empty{display:none}.fonts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:560px;margin:0 auto 12px;font:13px/1.2 Jost,system-ui,sans-serif;color:var(--ink)}
+.fonts .lb{width:100%;text-align:center;font-size:12px;opacity:.75;margin-bottom:2px}
+.fonts button{border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;font-size:13px;line-height:1.15;text-align:center}
+.fonts button span{display:block;font-size:10.5px;opacity:.7;margin-top:1px}
+.fonts button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2e2824}
+.fonts button[aria-pressed=true] span{opacity:.85}
+.pw{flex:1;display:flex;gap:14px;align-items:center;margin:2px 0 8px}
+.pcol{width:158px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:14px}.pcol p{font-size:12.6px}
+.pw .pillph{width:158px;height:211px;border-radius:999px;border:1px solid rgba(184,149,90,.6)}
+.pw .pillph img{object-position:50% 50%}
+.pw .rows{flex:1;margin-top:0;justify-content:center}
+.pw .row{grid-template-columns:22px 1fr;column-gap:8px;row-gap:2px;align-items:center;padding:9px 0}.pw .row:first-child{border-top:0;padding-top:2px}.pw .row .ic{width:22px;height:22px}.pw .row>div{display:contents}.pw .row h3{margin:0}.pw .row p{grid-column:1/-1}
+.backc{justify-content:center;gap:0;padding-top:34px;padding-bottom:34px}
+.backc .arch{width:216px;height:330px;margin:0 0 26px}
+.backc .arch img{object-position:30% 50%}
+.backc .logo{width:150px;margin:0 0 12px}
+.backc p{font-size:13px;line-height:1.5;letter-spacing:.02em}
+.cover{justify-content:center;padding-top:30px;padding-bottom:30px}
+.cover .arch{width:186px;height:272px}
+.cover h1{margin-top:20px}
+.cover p{margin-top:10px}
+.cover .logo{width:132px;margin-top:16px;padding-top:0}
+
+.bolso{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bit{background:var(--cream2);padding:10px;border-radius:14px}
+.bit .arch{width:40px;height:40px;margin-bottom:8px}.bit .arch .ic{width:22px;height:22px}
+.bolso{flex:1;grid-auto-rows:1fr;margin-bottom:4px}.bit{display:flex;flex-direction:column;justify-content:center}
+.bit h3{font-size:17px;margin-bottom:2px}.bit p{font-size:12.4px}
+.cover .arch svg{display:block}
+.scards{list-style:none;flex:1;display:flex;flex-direction:column;gap:8px;margin:2px 0 16px}
+.scards li{flex:1;display:flex;align-items:center;gap:14px;background:var(--cream2);border-radius:14px;padding:8px 14px}
+.scards .ci{width:42px;height:42px;flex:none;border-radius:50%;background:var(--esp);display:flex;align-items:center;justify-content:center}
+.scards .ci .ic{width:22px;height:22px}
+.scards:has(li:nth-child(6)){gap:6px}.scards:has(li:nth-child(6)) li{padding:5px 12px;gap:12px}.scards:has(li:nth-child(6)) .ci{width:36px;height:36px}.scards:has(li:nth-child(6)) .ci .ic{width:19px;height:19px}.scards:has(li:nth-child(6)) p{line-height:1.3}
+.scards h3{font-size:17px;color:var(--esp);margin-bottom:1px}.scards p{font-size:12.4px}
+.solt{margin:0 0 8px}.solt p{font-size:13.3px}.top .arch.solph{width:120px;height:160px;border-radius:999px;border:1px solid rgba(184,149,90,.6)}
+
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="book" id="book"><div class="page" data-i="0"><section class="pg cover">
+  <div class="arch"><video class="nz" src="video-resultado.mp4" poster="video-resultado-portada.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+  <h1>Tu pelo en casa</h1>
+  <p>Cómo lavarlo, cuidar tu alisado y elegir entre nutrición e hidratación, para que el resultado del salón te dure más.</p>
+  <img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio">
+</section></div><div class="page" data-i="2"><section class="pg">
+  <div class="kick">Lavado en casa</div>
+  <h2>Tu lavado, paso a paso</h2>
+  <div class="top">
+    <div class="arch" data-v="video-lavado-con-alisado.mp4"><button class="play" type="button">Ver video</button><video src="video-lavado-con-alisado.mp4" poster="video-lavado-con-alisado-portada.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div><p>Dos o tres veces por semana alcanza. Más lavados resecan el pelo y acortan el alisado.</p><div class="watch">Video de 25 segundos</div></div>
+  </div>
+  <ol class="steps">
+    <li><b>Shampoo sin sulfatos</b>Solo en la raíz. La espuma alcanza para el largo.</li>
+    <li><b>Acondicionador de medios a puntas</b>Dejalo 2 o 3 minutos. Nunca en la raíz.</li>
+    <li><b>Enjuague tibio o frío</b>El agua muy caliente suma frizz.</li>
+    <li><b>Desenredá desde las puntas</b>Con peine de dientes anchos, de abajo hacia arriba.</li>
+    <li><b>Secá apretando, sin frotar</b>Con toalla de microfibra o una remera de algodón.</li>
+  </ol>
+</section></div><div class="page" data-i="4"><section class="pg">
+  <div class="hd"><div><div class="kick">Si tenés alisado</div>
+  <h2>Cómo hacer que dure más</h2>
+  <div class="rule"></div></div><div class="arch ph5"><img class="ph" src="resultado-rubio.jpg" alt="Pelo rubio lacio después de un alisado"></div></div>
+  <div class="split">
+    <div class="si"><h3>Sí</h3><ul class="chk">
+      <li>Shampoo y acondicionador sin sulfatos.</li>
+      <li>Máscara de hidratación una vez por semana.</li>
+      <li>Protector térmico antes del secador o la planchita.</li>
+      <li>Secarlo bien antes de atarlo o dormir.</li>
+      <li>Las indicaciones del salón para los primeros días.</li></ul></div>
+    <div class="no"><h3>No</h3><ul class="chk">
+      <li>Shampoo con sulfatos o anticaspa: arrastran el alisado.</li>
+      <li>Dormir con el pelo mojado.</li>
+      <li>Planchita a máxima temperatura todos los días.</li>
+      <li>Dejar el cloro o la sal hasta el otro día.</li>
+      <li>Aceites caseros en exceso: apelmazan.</li></ul></div>
+  </div>
+</section></div><div class="page" data-i="hn1"><section class="pg">
+  <div class="kick">Nutrición e hidratación</div>
+  <h2>No son lo mismo</h2>
+  <div class="rule"></div>
+  <p class="lead">Las dos vienen en máscara, pero le dan al pelo cosas distintas. Tu pelo necesita las dos.</p>
+  <div class="hn">
+    <div class="hcard"><div class="arch"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7c6 8 11 14 11 20a11 11 0 0 1-22 0c0-6 5-12 11-20z"/><path d="M19 29a5 5 0 0 0 5 5"/></g></svg></div><h3>Hidratación</h3>
+      <p class="qh">Le devuelve el agua que el sol, el cloro y la sal le sacan.</p>
+      <div class="lab">Buscá</div><p>Aloe vera, pantenol, glicerina.</p>
+      <div class="lab">Tu pelo la pide si</div><p>Está opaco, áspero, sin movimiento o con frizz.</p></div>
+    <div class="hcard"><div class="arch"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6h6v5h-6z"/><path d="M19 11h10l2 5v20a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5V16z"/><path d="M24 22c2.5 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1.5-4 4-7z"/></g></svg></div><h3>Nutrición</h3>
+      <p class="qh">Repone los aceites que protegen la fibra y la sellan.</p>
+      <div class="lab">Buscá</div><p>Argán, coco, karité o manteca de cacao.</p>
+      <div class="lab">Tu pelo la pide si</div><p>Las puntas están secas, porosas y se enredan.</p></div>
+  </div>
+  <div class="freq"><b>Cada cuánto:</b> hidratación una semana, nutrición la siguiente, y así vas alternando. Con alisado, la nutrición solo de medios a puntas.</div>
+</section></div><div class="page" data-i="hn2"><section class="pg dark">
+  <div class="kick">Nutrición e hidratación</div>
+  <h2>Cómo aplicar la máscara en casa</h2>
+  <div class="rule"></div>
+  <ol class="steps dsteps">
+    <li><b>Lavá con shampoo</b>Sin sulfatos, solo en la raíz.</li>
+    <li><b>Sacá el exceso de agua</b>Apretando con la toalla. Si chorrea, la máscara se diluye.</li>
+    <li><b>Aplicá por mechones</b>De medios a puntas, nunca en la raíz.</li>
+    <li><b>Peiná con dientes anchos</b>Así llega pareja a todo el largo.</li>
+    <li><b>Dejá actuar 10 a 20 minutos</b>Con una toalla tibia o un gorro funciona mejor.</li>
+    <li><b>Enjuagá con agua tibia o fría</b>Hasta que el pelo no quede resbaloso.</li>
+  </ol>
+  <div class="tip"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="14" width="26" height="7" rx="2"/><path d="M13 21h22v15a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/><path d="M18 29h12"/></g></svg><p>Si el pelo queda pesado o graso, usaste mucha cantidad o te quedó sin enjuagar. Una nuez de máscara alcanza para pelo largo.</p></div>
+</section></div><div class="page" data-i="rc"><section class="pg">
+  <div class="kick">Para guardar</div>
+  <h2>Tu rutina en una página</h2>
+  <div class="rule"></div>
+  <ul class="scards"><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="16" width="18" height="26" rx="4"/><path d="M21 16v-4h6v4M24 12V7h7"/><path d="M19 26h10M19 30h7"/></g></svg></span><div><h3>Cada lavado</h3><p>Shampoo en la raíz, acondicionador de medios a puntas.</p></div></li><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30h22l10-12"/><path d="M8 34h22l10-12"/><path d="M14 22c0-3 2-3 2-6M20 22c0-3 2-3 2-6"/></g></svg></span><div><h3>Cada vez que usás calor</h3><p>Protector térmico y temperatura media.</p></div></li><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="14" width="26" height="7" rx="2"/><path d="M13 21h22v15a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/><path d="M18 29h12"/></g></svg></span><div><h3>Una vez por semana</h3><p>Máscara: hidratación una semana, nutrición la otra.</p></div></li><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8a16 16 0 1 0 0 32a13 13 0 1 1 0-32z"/></g><path fill="currentColor" d="M14 22l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8z"/></svg></span><div><h3>Antes de dormir</h3><p>Con el pelo seco, suelto o en una trenza floja.</p></div></li><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="34" r="5"/><circle cx="14" cy="14" r="5"/><path d="M18 31l22-17M18 17l22 17"/></g></svg></span><div><h3>Cada 2 o 3 meses</h3><p>Cortar las puntas para que no se abran.</p></div></li><li><span class="ci"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6h6v5h-6z"/><path d="M19 11h10l2 5v20a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5V16z"/><path d="M24 22c2.5 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1.5-4 4-7z"/></g></svg></span><div><h3>Una vez al mes</h3><p>Tratamiento en el salón según tu pelo.</p></div></li></ul>
+</section></div><div class="page" data-i="6"><section class="pg dark end">
+  <div class="kick">Cuándo venir al salón</div>
+  <h2>Señales de que tu pelo pide más</h2>
+  <div class="rule"></div>
+  <div class="row7"><div class="arch"><img class="ph" src="daiana.jpg" alt="Daiana en el salón Moon Magic"></div>
+  <ul class="chk">
+    <li>Las puntas se abren o se quiebran.</li>
+    <li>Queda áspero aunque uses máscara.</li>
+    <li>Se enreda mucho más que antes.</li>
+    <li>El frizz o el volumen volvieron antes de tiempo.</li>
+  </ul></div>
+  <div class="card">
+    <div class="q"><svg viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM14 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM27 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z"/></svg></div>
+    <div><div class="kick">Reservá tu turno</div><div class="h">Por WhatsApp</div><p>Escaneá el código o tocá el botón. Te asesoramos según tu pelo.<br>Tolosa, La Plata.</p>
+    <a class="btn" href="https://wa.me/message/MMCGOUU6FRESC1" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
+  </div>
+  <img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio">
+</section></div><div class="page" data-i="7"><section class="pg dark backc"><div class="arch"><img class="ph" src="salon-clientas.jpg" alt="Clientas en el salón Moon Magic"></div><img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio"><p>Alisados y tratamientos capilares<br>Tolosa, La Plata</p></section></div><div class="ushade" id="ush"></div><div class="flapw" id="flapw"><div class="flap" id="flap"><div class="ghost" id="ghost"></div><div class="paper" id="paper"></div></div></div></div></div>
+<div class="ctl"><button id="prev" aria-label="Hoja anterior">&#8592;</button><span class="num" id="num">1 / 8</span><button id="next" aria-label="Hoja siguiente">&#8594;</button><button class="snd" id="snd" aria-pressed="true">Sonido: sí</button></div>
+<div class="hint" id="hint">Agarrá la hoja con el dedo, de donde quieras, o tocá el costado</div>
+<div class="modal" id="modal" role="dialog" aria-label="Video"><video id="mv" controls muted playsinline loop></video><button id="close" aria-label="Cerrar">&#215;</button></div>
+
+<script>
+{
+const W=360,H=560;
+const stage=document.getElementById('stage'),book=document.getElementById('book');
+const pages=[...book.querySelectorAll('.page')],n=pages.length;
+const ush=document.getElementById('ush'),flapw=document.getElementById('flapw'),flap=document.getElementById('flap'),ghost=document.getElementById('ghost'),paper=document.getElementById('paper');
+const num=document.getElementById('num'),prev=document.getElementById('prev'),next=document.getElementById('next'),hint=document.getElementById('hint');
+pages.forEach(p=>{const c=document.createElement('div');c.className='cast';p.appendChild(c)});
+let k=1,cur=0;
+function layout(){
+  const vv=window.visualViewport,sw=screen.width||1e5,sh=screen.height||1e5;
+  const vw=Math.min(innerWidth,vv?vv.width:1e5,sw),vh=Math.min(innerHeight,vv?vv.height:1e5,sh);
+  const fh=(document.getElementById('fonts')||{}).offsetHeight||0;k=Math.max(.55,Math.min((vw-24)/W,(vh-40-fh)/H,1.6));
+  document.documentElement.style.setProperty('--k',k);
+  stage.style.width=W*k+'px';stage.style.height=H*k+'px';
+}
+/* sonido de hoja: ruido filtrado, sintetizado en el navegador */
+let ac=null,on=true;
+function unlock(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+addEventListener('pointerdown',unlock,{passive:true});addEventListener('touchstart',unlock,{passive:true});addEventListener('keydown',unlock);
+function rustle(){
+  if(!on||!ac||ac.state!=='running')return;
+  const t=ac.currentTime,d=.55+Math.random()*.12,sr=ac.sampleRate;
+  const buf=ac.createBuffer(1,Math.floor(sr*d),sr),x=buf.getChannelData(0);
+  let b=0;for(let i=0;i<x.length;i++){const p=i/x.length;b=.86*b+.14*(Math.random()*2-1);
+    const crackle=Math.random()<.004?(Math.random()*2-1)*2.2:0;
+    x[i]=(b*1.4+crackle)*Math.pow(Math.sin(Math.PI*Math.min(1,p*1.15)),1.6)}
+  const src=ac.createBufferSource();src.buffer=buf;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.8;
+  bp.frequency.setValueAtTime(900,t);bp.frequency.exponentialRampToValueAtTime(3800,t+d*.55);bp.frequency.exponentialRampToValueAtTime(1600,t+d);
+  const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=300;
+  const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.06);g.gain.setValueAtTime(.5,t+d*.6);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(ac.destination);src.start(t);
+  /* golpe suave de la hoja al apoyarse */
+  const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(140,t+d*.85);o.frequency.exponentialRampToValueAtTime(60,t+d+.12);
+  og.gain.setValueAtTime(0,t+d*.85);og.gain.linearRampToValueAtTime(.12,t+d*.88);og.gain.exponentialRampToValueAtTime(.001,t+d+.15);
+  o.connect(og);og.connect(ac.destination);o.start(t+d*.85);o.stop(t+d+.2);
+}
+
+/* geometría del pliegue: la hoja se dobla sobre la mediatriz entre el punto agarrado G y el dedo P */
+function clipHalf(nx,ny,c,keepPos){ // rectángulo de la hoja cortado por el semiplano (x,y)·n - c >= 0 (o <= 0)
+  const R=[[0,0],[W,0],[W,H],[0,H]],out=[];
+  const f=p=>(p[0]*nx+p[1]*ny-c)*(keepPos?1:-1);
+  for(let i=0;i<4;i++){const a=R[i],b=R[(i+1)%4],fa=f(a),fb=f(b);
+    if(fa>=0)out.push(a);
+    if((fa>=0)!==(fb>=0)){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
+  return out.length?'polygon('+out.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
+}
+function grad(nx,ny,c,stops){ // degradé perpendicular al pliegue, con paradas en px desde la línea
+  const th=Math.atan2(nx,-ny),L=Math.abs(W*Math.sin(th))+Math.abs(H*Math.cos(th));
+  const t0=(c-(W/2*nx+H/2*ny))+L/2;
+  return 'linear-gradient('+th+'rad,'+stops.map(s=>s[0]+' '+((t0+s[1])/L*100).toFixed(2)+'%').join(',')+')';
+}
+let st=null; // {page,under,dir,gy,P}
+function draw(P,G){
+  const dx=G[0]-P[0],dy=G[1]-P[1],d=Math.hypot(dx,dy);
+  const top=pages[st.page],cast=top.querySelector('.cast');
+  if(d<0.6){top.style.clipPath='';flapw.style.display='none';ush.style.display='none';cast.style.opacity=0;return}
+  const nx=dx/d,ny=dy/d,mx=(P[0]+G[0])/2,my=(P[1]+G[1])/2,c=mx*nx+my*ny;
+  const prog=Math.min(1,d/(2*W)),w=d/2;
+  top.style.clipPath=clipHalf(nx,ny,c,false);
+  flapw.style.display='block';
+  flap.style.clipPath=clipHalf(nx,ny,c,true);
+  const a=1-2*nx*nx,b=-2*nx*ny,dd=1-2*ny*ny,e=2*c*nx,f=2*c*ny;
+  flap.style.transform='matrix('+a+','+b+','+b+','+dd+','+e+','+f+')';
+  const s=Math.sin(Math.PI*Math.min(1,prog*1.2));
+  paper.style.background=grad(nx,ny,c,[['rgba(60,40,20,'+(.22*s+.06)+')',0],['rgba(255,250,240,'+(.35*s)+')',Math.min(w*.35,60)],['rgba(255,250,240,0)',Math.min(w*.7,140)],['rgba(60,40,20,'+(.10*s)+')',w+2]]);
+  ush.style.display='block';
+  ush.style.background=grad(nx,ny,c,[['rgba(30,20,10,'+(.38*s+.05)+')',0],['rgba(30,20,10,'+(.12*s)+')',Math.min(w*.25,40)],['rgba(30,20,10,0)',Math.min(w*.6,120)]]);
+  cast.style.opacity=1;
+  cast.style.background=grad(nx,ny,c,[['rgba(30,20,10,0)',-Math.max(18,w*.4)],['rgba(30,20,10,'+(.22*s)+')',-2],['rgba(30,20,10,0)',0]]);
+}
+function setup(dir){
+  const top=dir===1?cur:cur-1,under=dir===1?cur+1:cur;
+  pages.forEach((p,i)=>{p.classList.toggle('cur',i===top);p.classList.toggle('under',i===under);p.style.clipPath=''});
+  const g=pages[top].querySelector('.pg').cloneNode(true);
+  g.querySelectorAll('video').forEach(v=>{const im=document.createElement('img');im.src=v.getAttribute('poster');im.style.cssText='width:100%;height:100%;object-fit:cover';v.replaceWith(im)});
+  ghost.replaceChildren(g);
+  const bg=getComputedStyle(pages[top].querySelector('.pg')).backgroundColor;flap.style.background=(!bg||bg==='transparent'||/rgba\(.*,\s*0\)$/.test(bg))?'#f3ece1':bg;
+  pauseAll();
+  st={page:top,under,dir};
+}
+function rest(){
+  pages.forEach((p,i)=>{p.classList.toggle('cur',i===cur);p.classList.remove('under');p.style.clipPath='';const c=p.querySelector('.cast');c.style.opacity=0});
+  flapw.style.display='none';ush.style.display='none';st=null;ui();
+}
+function clampP(P,G){
+  let [x,y]=P;
+  for(let it=0;it<3;it++){
+    for(const S of [[0,G[1]],[0,0],[0,H]]){
+      const r=Math.hypot(G[0]-S[0],G[1]-S[1]),dx=x-S[0],dy=y-S[1],dd=Math.hypot(dx,dy);
+      if(dd>r){x=S[0]+dx/dd*r;y=S[1]+dy/dd*r}
+    }
+  }
+  return [x,y];
+}
+let anim=null,animDone=null;
+function finishAnim(){if(animDone){cancelAnimationFrame(anim);const d=animDone;animDone=null;d()}}
+function animate(from,to,G,ms,done,lift){
+  cancelAnimationFrame(anim);const t0=performance.now();animDone=done;
+  const step=now=>{let t=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-t,3);
+    const P=[from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e-(lift||0)*Math.sin(Math.PI*e)];
+    draw(clampP(P,G),G);
+    if(t<1)anim=requestAnimationFrame(step);else{animDone=null;done()}};
+  anim=requestAnimationFrame(step);
+}
+function turn(dir){
+  finishAnim();if(st)return;
+  if(dir===1&&cur>=n-1||dir===-1&&cur<=0)return;
+  setup(dir);rustle();
+  const gy=H*.58,G=[W,gy];
+  const A=dir===1?[W-1,gy]:[-W,gy],B=dir===1?[-W,gy]:[W-1,gy];
+  animate(A,B,G,820,()=>{cur+=dir;rest()},38);
+}
+function pauseAll(){pages.forEach(p=>p.querySelectorAll('video').forEach(v=>v.pause()))}
+function ui(){
+  num.textContent=(cur+1)+' / '+n;prev.disabled=cur===0;next.disabled=cur===n-1;
+  if(cur>0)hint.classList.add('off');
+  pages.forEach((p,i)=>p.querySelectorAll('video').forEach(v=>{if(i===cur){const q=v.play();if(q)q.catch(()=>{})}else v.pause()}));
+}
+/* arrastre con el dedo */
+let ptr=null;
+function loc(e){const r=book.getBoundingClientRect();return [(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
+book.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a,button'))return;
+  if(ptr){const q=ptr;ptr=null;book.classList.remove('grab');if(q.drag&&st&&!animDone)rest()}
+  finishAnim();if(st)return;
+  unlock();
+  const p=loc(e);ptr={id:e.pointerId,s:p,last:p,t:performance.now(),v:0,drag:false,G:null,dir:0};
+  book.setPointerCapture(e.pointerId);
+});
+let raf=0,pend=null;
+book.addEventListener('pointermove',e=>{
+  if(!ptr||e.pointerId!==ptr.id)return;
+  const p=loc(e),now=performance.now(),dt=Math.max(1,now-ptr.t);
+  ptr.v=.7*ptr.v+.3*((p[0]-ptr.last[0])/dt);ptr.last=p;ptr.t=now;
+  if(!ptr.drag){
+    const dx=p[0]-ptr.s[0];
+    if(Math.abs(dx)<6)return;
+    const dir=dx<0?1:-1;
+    if(dir===1&&cur>=n-1||dir===-1&&cur<=0){ptr=null;return}
+    ptr.drag=true;ptr.dir=dir;ptr.G=[W,Math.max(20,Math.min(H-20,ptr.s[1]))];
+    setup(dir);rustle();book.classList.add('grab');
+  }
+  pend=p;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(ptr&&ptr.drag&&pend)draw(clampP(fingerP(pend),ptr.G),ptr.G)});
+});
+function fingerP(p,q){
+  q=q||ptr;const dx=p[0]-q.s[0],gy=q.G[1],y=gy+(p[1]-q.s[1]);
+  return q.dir===1?[W-1+2*Math.min(0,dx)+Math.max(0,dx)*.2,y]:[-W+2*Math.max(0,dx),y];
+}
+function end(e){
+  if(!ptr||e.pointerId!==ptr.id)return;
+  const q=ptr;ptr=null;book.classList.remove('grab');cancelAnimationFrame(raf);raf=0;
+  if(!q.drag){
+    if(e.type==='pointerup'&&performance.now()-q.t<600){const x=loc(e)[0];turn(x>W*.38?1:-1)}
+    return;
+  }
+  const P=clampP(fingerP(q.last,q),q.G),gy=q.G[1];
+  const fwd=q.dir===1?(P[0]<W*.3||q.v<-.45):(P[0]>-W*.3||q.v>.45);
+  const flat=[W-1,gy],gone=[-W,gy];
+  const to=q.dir===1?(fwd?gone:flat):(fwd?flat:gone);
+  const remain=Math.abs(to[0]-P[0])/(2*W);
+  animate(P,to,q.G,Math.max(180,560*remain),()=>{if(fwd)cur+=q.dir;rest()});
+}
+book.addEventListener('pointerup',end);book.addEventListener('pointercancel',end);book.addEventListener('lostpointercapture',e=>{const id=e.pointerId;setTimeout(()=>{if(ptr&&ptr.id===id&&ptr.drag)end({pointerId:id,type:'lost',target:book,clientX:0,clientY:0})},80)});
+const snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{on=!on;snd.textContent='Sonido: '+(on?'sí':'no');snd.setAttribute('aria-pressed',on)});
+prev.addEventListener('click',()=>{unlock();turn(-1)});
+next.addEventListener('click',()=>{unlock();turn(1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){unlock();turn(1)}if(e.key==='ArrowLeft'){unlock();turn(-1)}if(e.key==='Escape')closeV()});
+const modal=document.getElementById('modal'),mv=document.getElementById('mv');
+function openV(src,snd){mv.src=src;mv.muted=!snd;modal.classList.add('on');const q=mv.play();if(q)q.catch(()=>{})}
+function closeV(){mv.pause();modal.classList.remove('on')}
+document.querySelectorAll('.arch[data-v] .play').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openV(b.closest('.arch').dataset.v,b.closest('.arch').dataset.sound)}));
+document.getElementById('close').addEventListener('click',closeV);
+modal.addEventListener('click',e=>{if(e.target===modal)closeV()});
+addEventListener('resize',layout);addEventListener('load',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));if(window.visualViewport)visualViewport.addEventListener('resize',layout);
+
+layout();pages[0].classList.add('cur');ui();
+}
+</script>
+</body>
+</html>
