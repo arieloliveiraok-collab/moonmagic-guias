@@ -97,6 +97,7 @@ p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
 .num{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
 .hint{font-size:13px;opacity:.65;margin-top:6px;transition:opacity .6s}
 .hint.off{opacity:0}
+.ctl,.hint{display:none!important}
 
 
 .stage{position:relative;flex:none;touch-action:none}
@@ -300,7 +301,7 @@ let k=1,cur=0;
 function layout(){
   const vv=window.visualViewport,sw=screen.width||1e5,sh=screen.height||1e5;
   const vw=Math.min(innerWidth,vv?vv.width:1e5,sw),vh=Math.min(innerHeight,vv?vv.height:1e5,sh);
-  const fh=(document.getElementById('fonts')||{}).offsetHeight||0;k=Math.max(.55,Math.min((vw-24)/W,(vh-120-fh)/H,1.6));
+  const fh=(document.getElementById('fonts')||{}).offsetHeight||0;k=Math.max(.55,Math.min((vw-24)/W,(vh-40-fh)/H,1.6));
   document.documentElement.style.setProperty('--k',k);
   stage.style.width=W*k+'px';stage.style.height=H*k+'px';
 }
