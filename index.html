@@ -36,9 +36,15 @@ body{color:var(--cream);font:15px/1.5 Montserrat,system-ui,sans-serif;-webkit-fo
 
 /* tarjetas */
 .cards{display:flex;flex-direction:column;gap:18px;padding:18px 18px 10px}
+.cards{position:relative;isolation:isolate}
+.cards::before{content:"";position:absolute;inset:-40px -20px;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 22% at 30% 14%,rgba(217,170,110,.13),transparent 70%),
+             radial-gradient(55% 20% at 72% 46%,rgba(217,170,110,.10),transparent 70%),
+             radial-gradient(60% 22% at 28% 80%,rgba(217,170,110,.09),transparent 70%);
+  filter:blur(8px)}
 .card{display:grid;grid-template-columns:1fr 44%;min-height:190px;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--cream);
-  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);
-  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -24px rgba(0,0,0,.9);transition:border-color .3s,transform .3s}
+  background:radial-gradient(90% 70% at 15% 0%,rgba(230,190,130,.13),transparent 65%),radial-gradient(70% 60% at 100% 100%,rgba(184,149,90,.06),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(240,210,160,.16) inset,0 0 40px -12px rgba(217,170,110,.18),0 18px 40px -24px rgba(0,0,0,.9);transition:border-color .3s,transform .3s}
 .card.rev{grid-template-columns:44% 1fr}
 .card.rev .ph{order:-1}
 .cta{text-decoration:none;transition:background .25s,color .25s,transform .2s}
