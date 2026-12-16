@@ -201,11 +201,18 @@ p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
 .scards h3{font-size:17px;color:var(--esp);margin-bottom:1px}.scards p{font-size:12.4px}
 .solt{margin:0 0 8px}.solt p{font-size:13.3px}.top .arch.solph{width:120px;height:160px;border-radius:999px;border:1px solid rgba(184,149,90,.6)}
 
+.mk{flex:1;display:flex;flex-direction:column;gap:8px;margin-top:-4px}
+.mkg ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.mkg li{display:flex;align-items:center;gap:12px;background:var(--cream2);border-radius:14px;padding:8px 10px 8px 13px}
+.mkg li>div{flex:1}.mkg h3{font-size:19px;color:var(--esp);margin-bottom:2px}.mkg p{font-size:12.2px;line-height:1.35}
+.mlb{flex:none;font-size:11px;font-weight:500;color:var(--cream);background:var(--esp);padding:7px 11px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.mknote{font-size:12px;line-height:1.35;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.mkg h3{font-size:18px!important}.mkg p{font-size:11.8px!important}
 </style>
 </head>
 <body>
 <div class="stage" id="stage"><div class="book" id="book"><div class="page" data-i="0"><section class="pg cover">
-  <div class="arch"><video class="nz" src="video-resultado.mp4" poster="video-resultado-portada.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+  <div class="arch"><img class="ph" src="portada.jpg" alt="Pelo lacio y brillante después del salón"></div>
   <h1>Tu pelo en casa</h1>
   <p>Cómo lavarlo, cuidar tu alisado y elegir entre nutrición e hidratación, para que el resultado del salón te dure más.</p>
   <img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio">
@@ -213,8 +220,8 @@ p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
   <div class="kick">Lavado en casa</div>
   <h2>Tu lavado, paso a paso</h2>
   <div class="top">
-    <div class="arch" data-v="video-lavado-con-alisado.mp4"><button class="play" type="button">Ver video</button><video src="video-lavado-con-alisado.mp4" poster="video-lavado-con-alisado-portada.jpg" muted loop playsinline preload="metadata"></video></div>
-    <div><p>Dos o tres veces por semana alcanza. Más lavados resecan el pelo y acortan el alisado.</p><div class="watch">Video de 25 segundos</div></div>
+    <div class="arch solph"><img class="ph" src="lavado.jpg" alt="Lavado en el salón Moon Magic"></div>
+    <div><p>Dos o tres veces por semana alcanza. Más lavados resecan el pelo y acortan el alisado.</p></div>
   </div>
   <ol class="steps">
     <li><b>Shampoo sin sulfatos</b>Solo en la raíz. La espuma alcanza para el largo.</li>
@@ -257,6 +264,12 @@ p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
       <div class="lab">Tu pelo la pide si</div><p>Las puntas están secas, porosas y se enredan.</p></div>
   </div>
   <div class="freq"><b>Cada cuánto:</b> hidratación una semana, nutrición la siguiente, y así vas alternando. Con alisado, la nutrición solo de medios a puntas.</div>
+</section></div><div class="page" data-i="mk"><section class="pg">
+  <div class="kick">Las que usamos en el salón</div>
+  <h2>Máscaras recomendadas</h2>
+  <div class="rule"></div>
+  <div class="mk"><div class="mkg"><div class="lab">Para hidratar</div><ul><li><div><h3>Ácido hialurónico</h3><p>Devuelve agua y brillo después del sol y la pileta.</p></div><a class="mlb" href="https://moonmagic-guias.pages.dev/ir/ml-acido-hialuronico/" target="_blank" rel="noopener">Ver en Mercado Libre</a></li><li><div><h3>Coco</h3><p>Suaviza y baja el frizz sin dejar el pelo pesado.</p></div><a class="mlb" href="https://moonmagic-guias.pages.dev/ir/ml-coco/" target="_blank" rel="noopener">Ver en Mercado Libre</a></li></ul></div><div class="mkg"><div class="lab">Para nutrir</div><ul><li><div><h3>Argán</h3><p>Sella las puntas secas y le da peso justo al largo.</p></div><a class="mlb" href="https://moonmagic-guias.pages.dev/ir/ml-argan/" target="_blank" rel="noopener">Ver en Mercado Libre</a></li><li><div><h3>Caviar</h3><p>Para pelo muy seco o poroso que se enreda.</p></div><a class="mlb" href="https://moonmagic-guias.pages.dev/ir/ml-caviar/" target="_blank" rel="noopener">Ver en Mercado Libre</a></li></ul></div></div>
+  <p class="mknote">También las conseguís en el salón. Si no sabés cuál te conviene, escribinos y te asesoramos.</p>
 </section></div><div class="page" data-i="hn2"><section class="pg dark">
   <div class="kick">Nutrición e hidratación</div>
   <h2>Cómo aplicar la máscara en casa</h2>
@@ -293,9 +306,8 @@ p,li{font-weight:400;font-size:13.3px;line-height:1.42;color:var(--soft)}
   </div>
   <img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio">
 </section></div><div class="page" data-i="7"><section class="pg dark backc"><div class="arch"><img class="ph" src="salon-clientas.jpg" alt="Clientas en el salón Moon Magic"></div><img class="logo" src="logo-claro.svg" alt="Magic Moon Hair Studio"><p>Alisados y tratamientos capilares<br>Tolosa, La Plata</p></section></div><div class="ushade" id="ush"></div><div class="flapw" id="flapw"><div class="flap" id="flap"><div class="ghost" id="ghost"></div><div class="paper" id="paper"></div></div></div></div></div>
-<div class="ctl"><button id="prev" aria-label="Hoja anterior">&#8592;</button><span class="num" id="num">1 / 8</span><button id="next" aria-label="Hoja siguiente">&#8594;</button><button class="snd" id="snd" aria-pressed="true">Sonido: sí</button></div>
+<div class="ctl"><button id="prev" aria-label="Hoja anterior">&#8592;</button><span class="num" id="num">1 / 9</span><button id="next" aria-label="Hoja siguiente">&#8594;</button><button class="snd" id="snd" aria-pressed="true">Sonido: sí</button></div>
 <div class="hint" id="hint">Agarrá la hoja con el dedo, de donde quieras, o tocá el costado</div>
-<div class="modal" id="modal" role="dialog" aria-label="Video"><video id="mv" controls muted playsinline loop></video><button id="close" aria-label="Cerrar">&#215;</button></div>
 
 <script>
 {
@@ -467,13 +479,7 @@ const snd=document.getElementById('snd');
 snd.addEventListener('click',()=>{on=!on;snd.textContent='Sonido: '+(on?'sí':'no');snd.setAttribute('aria-pressed',on)});
 prev.addEventListener('click',()=>{unlock();turn(-1)});
 next.addEventListener('click',()=>{unlock();turn(1)});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'){unlock();turn(1)}if(e.key==='ArrowLeft'){unlock();turn(-1)}if(e.key==='Escape')closeV()});
-const modal=document.getElementById('modal'),mv=document.getElementById('mv');
-function openV(src,snd){mv.src=src;mv.muted=!snd;modal.classList.add('on');const q=mv.play();if(q)q.catch(()=>{})}
-function closeV(){mv.pause();modal.classList.remove('on')}
-document.querySelectorAll('.arch[data-v] .play').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openV(b.closest('.arch').dataset.v,b.closest('.arch').dataset.sound)}));
-document.getElementById('close').addEventListener('click',closeV);
-modal.addEventListener('click',e=>{if(e.target===modal)closeV()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){unlock();turn(1)}if(e.key==='ArrowLeft'){unlock();turn(-1)}});
 addEventListener('resize',layout);addEventListener('load',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 
 layout();pages[0].classList.add('cur');ui();
