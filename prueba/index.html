@@ -107,9 +107,6 @@ footer .copy{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:rgb
 .card.rv{opacity:0;transform:translateY(40px) rotateX(18deg) scale(.96);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .card.rv.on{opacity:1;transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .card.rv.on.live{transition:opacity .9s,transform .25s ease-out}
-.card .glare{position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:3;opacity:.0;transition:opacity .4s;
-  background:radial-gradient(40% 50% at var(--gx,50%) var(--gy,0%),rgba(255,236,200,.16),transparent 70%)}
-.card.live .glare{opacity:1}
 .ph:not(.cover) img{height:118%;top:-9%;transform:translateY(var(--py,0px));transition:none}
 /* libros */
 .ph.cover{perspective:700px}
@@ -210,7 +207,7 @@ footer .copy{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:rgb
     <p class="fh">Seguinos</p>
     <div class="fdiv"><span></span><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></svg><span></span></div>
     <nav class="fi" aria-label="Redes"><a href="/ir/instagram/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="/ir/turnos/" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg></a><a href="/ir/tiktok/" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="/ir/mapa/" aria-label="Ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></a></nav>
-    <p class="copy">2026 Moon Magic Hair Studio. Todos los derechos reservados.</p>
+    <p class="copy">© 2026 Moon Magic Hair Studio. Todos los derechos reservados.</p>
   </footer>
 </div>
 <script>
@@ -221,7 +218,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const cards=[...document.querySelectorAll('.card')];
-cards.forEach(c=>{const g=document.createElement('span');g.className='glare';c.appendChild(g)});
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function onScroll(){const vh=innerHeight;
   cards.forEach(c=>{if(!c.classList.contains('on'))return;const r=c.getBoundingClientRect();
