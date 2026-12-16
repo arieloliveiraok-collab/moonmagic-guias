@@ -99,9 +99,9 @@ footer{background:#171310;padding:26px 20px calc(26px + env(safe-area-inset-bott
 .ph:not(.cover) img{height:118%;top:-9%;transform:translateY(var(--py,0px));transition:none}
 /* libros */
 .ph.cover{perspective:700px}
-.book3{position:relative;width:99px;transform-style:preserve-3d;transform:rotateY(-22deg) rotateX(4deg);animation:sway 7s ease-in-out infinite;transition:transform .6s}
+.book3{display:block;position:relative;width:99px;transform-style:preserve-3d;transform:rotateY(-22deg) rotateX(4deg);animation:sway 7s ease-in-out infinite;transition:transform .6s}
 
-.book3 img{display:block;width:100%!important;height:auto;border-radius:2px 4px 4px 2px!important;position:relative;z-index:2;
+.book3 img{display:block;width:100%!important;height:auto!important;border-radius:2px 4px 4px 2px!important;position:relative;z-index:2;
   box-shadow:0 22px 30px -12px rgba(0,0,0,.95),0 0 0 1px rgba(217,189,136,.25)!important}
 .book3::before{content:"";position:absolute;top:1.5%;bottom:1.5%;right:-9px;width:10px;z-index:1;border-radius:0 3px 3px 0;
   background:repeating-linear-gradient(180deg,#efe6d6 0 1px,#d9ccb6 1px 2px);transform:rotateY(60deg);transform-origin:left center;box-shadow:inset 2px 0 3px rgba(0,0,0,.35)}
