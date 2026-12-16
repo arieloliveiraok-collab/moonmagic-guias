@@ -89,16 +89,18 @@ footer{background:#171310;padding:26px 20px calc(26px + env(safe-area-inset-bott
 
 
 /* pie */
-footer{position:relative;background:linear-gradient(180deg,#171310,#120f0d);padding:40px 22px calc(28px + env(safe-area-inset-bottom));text-align:center}
+footer{position:relative;background:#171310;padding:34px 22px calc(26px + env(safe-area-inset-bottom));text-align:center}
 footer::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:linear-gradient(180deg,rgba(23,19,16,0),#171310);pointer-events:none}
-.flogo{width:150px;height:auto;display:block;margin:0 auto}
-.ftag{font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;line-height:1.9;color:rgba(243,236,225,.6);margin-top:16px}
-.frule{display:block;width:44px;height:1px;background:var(--gold2);opacity:.7;margin:26px auto 22px}
-.fl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
-.fl a{color:var(--gold2);text-decoration:none;padding:8px 2px}
-.fl a:hover{color:var(--cream)}
-.fl span{color:rgba(217,189,136,.5)}
-footer .copy{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,236,225,.32);margin-top:18px}
+.fh{font-family:"Playfair Display",Georgia,serif;font-size:15px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--cream)}
+.fdiv{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 16px;color:var(--gold2)}
+.fdiv span{width:72px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,189,136,.7))}
+.fdiv span:last-child{background:linear-gradient(90deg,rgba(217,189,136,.7),transparent)}
+.fdiv svg{width:9px;height:9px}
+.fi{display:flex;justify-content:center;gap:30px}
+.fi a{color:var(--gold2);display:grid;place-items:center;width:36px;height:36px;transition:color .3s}
+.fi a:hover{color:var(--cream)}
+.fi svg{width:21px;height:21px}
+footer .copy{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:rgba(243,236,225,.45);margin-top:16px}
 /* ===== prueba 3D ===== */
 .cards{perspective:1100px}
 .card{transform-style:preserve-3d;will-change:transform;position:relative}
@@ -205,10 +207,10 @@ footer .copy{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:r
   </section>
 
   <footer>
-    <img class="flogo" src="/verano/logo-claro.svg" alt="Moon Magic Hair Studio" width="150">
-    <p class="ftag">Alisados y tratamientos capilares<br>Tolosa, La Plata</p>
-    <nav class="fl" aria-label="Redes"><a href="/ir/instagram/">Instagram</a><span>·</span><a href="/ir/tiktok/">TikTok</a></nav>
-    <p class="copy">© 2026 Moon Magic Hair Studio</p>
+    <p class="fh">Seguinos</p>
+    <div class="fdiv"><span></span><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></svg><span></span></div>
+    <nav class="fi" aria-label="Redes"><a href="/ir/instagram/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="/ir/turnos/" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg></a><a href="/ir/tiktok/" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="/ir/mapa/" aria-label="Ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></a></nav>
+    <p class="copy">2026 Moon Magic Hair Studio. Todos los derechos reservados.</p>
   </footer>
 </div>
 <script>
