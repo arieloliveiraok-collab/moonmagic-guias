@@ -116,6 +116,10 @@ html,body,a,button{-webkit-tap-highlight-color:transparent}
 a:focus:not(:focus-visible){outline:none}
 .down{animation:none!important;pointer-events:none}
 .card:not(.rev) .ph{order:2}
+.ph.map{background:#2a2420;min-height:200px}
+.ph.map iframe{position:absolute;inset:-40px -60px;width:calc(100% + 120px);height:calc(100% + 80px);border:0;pointer-events:none;filter:grayscale(1) invert(.9) sepia(.35) hue-rotate(-10deg) contrast(.9) brightness(.95)}
+.ph.map::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 30px rgba(20,16,14,.7);border-radius:12px;pointer-events:none}
+.ph.map .pin{display:none}
 /* ===== prueba 3D ===== */
 .cards{perspective:1100px}
 .card{transform-style:preserve-3d;will-change:transform;position:relative}
@@ -191,11 +195,11 @@ a:focus:not(:focus-visible){outline:none}
     </div>
 
     <div class="card rv">
-      <div class="ph"><img src="/img/salon-card.jpg" alt="El salón Moon Magic en Tolosa" loading="lazy" width="600" height="800"></div>
+      <div class="ph map"><iframe src="https://maps.google.com/maps?q=Moon+Magic+Hair,+Calle+525+1345,+Tolosa,+La+Plata&amp;z=16&amp;output=embed" title="Mapa de Moon Magic en Tolosa" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span></div>
       <div class="tx">
         <span class="tag">El salón</span>
         <span class="t">Cómo llegar</span>
-        <span class="d">Estamos en Tolosa, La Plata.</span>
+        <span class="d">Calle 525 n° 1345.<br>Tolosa, La Plata.</span>
         <a class="cta" href="/ir/mapa/">Ver mapa <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a>
       </div>
     </div>
